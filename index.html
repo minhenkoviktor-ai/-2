@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07182b">
+  <title>Новогоднее приглашение</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="scene" id="scene">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="stars" id="stars"></div>
+
+    <button class="envelope" id="envelope" type="button" aria-label="Открыть новогоднее приглашение">
+      <span class="envelope-back"></span>
+      <span class="envelope-letter">
+        <span class="seal"></span>
+      </span>
+      <span class="envelope-front">
+        <span class="flap-line flap-left"></span>
+        <span class="flap-line flap-right"></span>
+      </span>
+      <span class="envelope-flap"></span>
+      <span class="open-label">
+        <span>Нажмите</span>
+        чтобы открыть
+      </span>
+    </button>
+
+    <button class="sound-button" id="soundButton" type="button" aria-label="Выключить музыку">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <button class="share-button" id="shareButton" type="button" aria-label="Скопировать ссылку" title="Скопировать ссылку">
+      <span aria-hidden="true">↗</span>
+    </button>
+
+    <section class="card" id="card" aria-label="Новогоднее приглашение">
+      <div class="card-glow"></div>
+      <div class="garland garland-top" aria-hidden="true"></div>
+      <div class="garland garland-bottom" aria-hidden="true"></div>
+
+      <div class="year-sparkles" aria-hidden="true">
+        <span class="spark spark-a">✦</span>
+        <span class="spark spark-b">✦</span>
+        <span class="spark spark-c">·</span>
+        <span class="spark spark-d">✧</span>
+      </div>
+
+      <header class="card-header">
+        <p class="eyebrow">Приглашаем вас на</p>
+        <p class="year-word">Предновогоднюю вечеринку</p>
+      </header>
+
+      <div class="tree-wrap" aria-hidden="true">
+        <div class="tree-shadow"></div>
+        <div class="tree">
+          <div class="star-top">✦</div>
+          <div class="tier tier-one">
+            <i class="ornament o1"></i><i class="ornament o2"></i><i class="ornament o3"></i>
+          </div>
+          <div class="tier tier-two">
+            <i class="ornament o4"></i><i class="ornament o5"></i><i class="ornament o6"></i>
+          </div>
+          <div class="tier tier-three">
+            <i class="ornament o7"></i><i class="ornament o8"></i><i class="ornament o9"></i>
+          </div>
+          <div class="trunk"></div>
+        </div>
+        <div class="gift gift-gold"><span></span></div>
+        <div class="gift gift-red"><span></span></div>
+        <div class="gift gift-blue"><span></span></div>
+      </div>
+
+      <div class="details">
+        <p class="date">19 декабря</p>
+        <div class="divider"><span></span><b>✦</b><span></span></div>
+        <p class="address">Уточкина, 8к1</p>
+        <p class="time">Начинаем в 18:00</p>
+      </div>
+
+      <div class="rsvp-actions" id="rsvpActions">
+        <button class="rsvp" id="rsvp" type="button">
+          <span>Я буду</span>
+          <b aria-hidden="true">→</b>
+        </button>
+        <button class="rsvp-decline" id="rsvpDecline" type="button" disabled>
+          Не могу
+        </button>
+      </div>
+
+      <p class="dress-code">Дресс-код: вечерний</p>
+    </section>
+
+    <div class="toast" id="toast" role="status">Спасибо! До встречи на вечеринке 🎄</div>
+  </main>
+
+  <script>
+    const stars = document.getElementById('stars');
+    for (let i = 0; i < 52; i++) {
+      const star = document.createElement('i');
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.animationDelay = `${Math.random() * 4}s`;
+      star.style.setProperty('--size', `${1 + Math.random() * 2.2}px`);
+      stars.appendChild(star);
+    }
+
+    const scene = document.getElementById('scene');
+    const card = document.getElementById('card');
+    scene.addEventListener('pointermove', (event) => {
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+      const rect = scene.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty('--rx', `${-y * 4}deg`);
+      card.style.setProperty('--ry', `${x * 6}deg`);
+    });
+    scene.addEventListener('pointerleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+
+    const rsvp = document.getElementById('rsvp');
+    const toast = document.getElementById('toast');
+    const envelope = document.getElementById('envelope');
+
+    envelope.addEventListener('click', () => {
+      if (envelope.classList.contains('open')) return;
+      envelope.classList.add('open');
+      setTimeout(() => scene.classList.add('revealed'), 720);
+      setTimeout(() => envelope.classList.add('opening-away'), 1450);
+      setTimeout(() => envelope.hidden = true, 2100);
+    });
+
+    rsvp.addEventListener('click', () => {
+      if (rsvp.classList.contains('confirmed')) return;
+      rsvp.classList.add('confirmed');
+      rsvp.querySelector('span').textContent = 'Вы идете';
+      rsvp.querySelector('b').textContent = '✓';
+      document.getElementById('rsvpActions').classList.add('confirmed');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    });
+
+    document.getElementById('soundButton').addEventListener('click', (event) => {
+      event.currentTarget.classList.toggle('muted');
+      event.currentTarget.setAttribute('aria-label',
+        event.currentTarget.classList.contains('muted') ? 'Включить музыку' : 'Выключить музыку');
+    });
+
+    document.getElementById('shareButton').addEventListener('click', async () => {
+      const shareData = {
+        title: 'Предновогодняя вечеринка',
+        text: '19 декабря в 18:00 — Уточкина, 8к1',
+        url: window.location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else {
+          await navigator.clipboard.writeText(window.location.href);
+          toast.textContent = 'Ссылка скопирована';
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          toast.textContent = 'Не удалось поделиться ссылкой';
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
